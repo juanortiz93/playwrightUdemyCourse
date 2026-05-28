@@ -42,7 +42,7 @@ test.describe('Acciones en el Automation Sandbox', () => {
 
     })
 
-    test.skip('Lleno un campo de texto en Automation Sandbox',async ({page}) => {
+    test('Lleno un campo de texto en Automation Sandbox',async ({page}) => {
 
         await test.step('Dado que navego al Sandbox de Automation de Free Range Testers', async () =>{
             await page.goto('https://thefreerangetester.github.io/sandbox-automation-testing/');
@@ -166,7 +166,7 @@ test.describe('Acciones en el Automation Sandbox', () => {
     
     })
 
-    test.only('Los items del dropdown son los esperados 2', async ({ page }) => {
+    test('Los items del dropdown son los esperados 2', async ({ page }) => {
             await test.step('Dado que navego al Sandbox de Automation de Free Range Testers', async () => {
                 await page.goto('https://thefreerangetester.github.io/sandbox-automation-testing/');
             })
@@ -187,7 +187,7 @@ test.describe('Acciones en el Automation Sandbox', () => {
  
     })
 
-    test.only('Valido la columna Nombres de la tabla estatica',async ({page}) => {
+    test('Valido la columna Nombres de la tabla estatica',async ({page}) => {
         
         
         await test.step('Dado que navego al Sandbox de Automation de Free Range Testers', async () =>{
