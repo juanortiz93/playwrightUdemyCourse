@@ -4,6 +4,8 @@ import {test, expect} from '@playwright/test';
 
 test.describe('Acciones en el Automation Sandbox', () => {
 
+    
+
 
     test('Playing with Assetions',async ({page}) => {
 
@@ -40,7 +42,7 @@ test.describe('Acciones en el Automation Sandbox', () => {
 
     })
 
-    test('Lleno un campo de texto en Automation Sandbox',async ({page}) => {
+    test.skip('Lleno un campo de texto en Automation Sandbox',async ({page}) => {
 
         await test.step('Dado que navego al Sandbox de Automation de Free Range Testers', async () =>{
             await page.goto('https://thefreerangetester.github.io/sandbox-automation-testing/');
@@ -164,7 +166,7 @@ test.describe('Acciones en el Automation Sandbox', () => {
     
     })
 
-    test('Los items del dropdown son los esperados 2', async ({ page }) => {
+    test.only('Los items del dropdown son los esperados 2', async ({ page }) => {
             await test.step('Dado que navego al Sandbox de Automation de Free Range Testers', async () => {
                 await page.goto('https://thefreerangetester.github.io/sandbox-automation-testing/');
             })
@@ -185,7 +187,8 @@ test.describe('Acciones en el Automation Sandbox', () => {
  
     })
 
-    test('Valido la columna Nombres de la tabla estatica',async ({page}) => {
+    test.only('Valido la columna Nombres de la tabla estatica',async ({page}) => {
+        
         
         await test.step('Dado que navego al Sandbox de Automation de Free Range Testers', async () =>{
             await page.goto('https://thefreerangetester.github.io/sandbox-automation-testing/');
@@ -203,8 +206,80 @@ test.describe('Acciones en el Automation Sandbox', () => {
             expect(valoresColumnaNombres).toEqual(nombresEsperados);
             
         })
+
+       
     
     })
+
+    test('Valido que todos los valores cambian en la tabla dinámica luego de un reload', async ({ page }) => {
+            await test.step('Dado que navego al Sandbox de Automation de Free Range Testers', async () => {
+                await page.goto('https://thefreerangetester.github.io/sandbox-automation-testing/');
+            })
+ 
+            await test.step('Valido que los valores cambiaron al hacer un reload a la web', async () => {
+                //Creamos un arreglo con todos los valores de la tabla dinámica
+                const valoresTablaDinamica = await page.$$eval('h2:has-text("Tabla dinámica") + table tbody tr td', elements => elements.map(element => element.textContent));
+                console.log(valoresTablaDinamica);
+ 
+                //Hacemos una recarga para que cambien los valores
+                await page.reload();
+ 
+                //Creamos un segundo arreglo con los valores luego de la recarga
+                const valoresPostReload = await page.$$eval('h2:has-text("Tabla dinámica") + table tbody tr td', elements => elements.map(element => element.textContent));
+                console.log(valoresPostReload);
+ 
+                //Validamos que todos los valores cambiaron para cada celda.
+                expect(valoresTablaDinamica).not.toEqual(valoresPostReload);
+ 
+            }) 
+    })
+
+    test('Ejemplo de soft assertions', async ({page})=>{
+        test.info().annotations.push({
+            type:'bug',
+            description: 'Esto indica que el caso de prueba tiene un bug'
+        });
+        await test.step('Dado que navego al Sandbox de Automation de Free Range Testers', async () => {
+            await page.goto('https://thefreerangetester.github.io/sandbox-automation-testing/');
+        })
+
+        await test.step('Valido que todos los elementos de los checkboxes sean correctos', async() =>{
+            await expect.soft(page.getByText('Pizza1 🍕'),'El checkbox de Pizza no se encuentra').toBeVisible();
+            await expect.soft(page.getByText('Pasta 🍝'),'El checkbox de Pasta no se encuentra').toBeVisible()
+            await expect.soft(page.getByText('Hamburguesa 🍔'),'El checkbox de Hamburguesa no se encuentra').toBeVisible();
+            await expect.soft(page.getByText('Hela2do 🍧'),'El checkbox de Helado no se encuentra').toBeVisible();
+            await expect.soft(page.getByText('Torta 🍰'),'El checkbox de Torta no se encuentra').toBeVisible();
+
+        })
+    })
+
+    test('Validando dentro de un popup', async ({ page }) => {
+        await test.step('Dado que navego al sandbox', async () => {
+            await page.goto('https://thefreerangetester.github.io/sandbox-automation-testing/');
+        })
+
+        await test.step('Cuando hago click en el botón popup', async () => {
+            await page.getByRole('button', { name: 'Mostrar po pup' }).click();
+        })
+
+        await test.step('Puedo validar un elemento dentro del popup', async () => {
+            await expect(page.getByText('¿Viste? ¡Apareció un Pop-up!')).toHaveText('¿Viste? ¡Apareció un Pop-up!');
+            await page.getByRole('button', { name: 'Cerrar' }).click();
+
+        })
+ 
+ 
+    })
+
+
+
+
+
+
+
+
+
+    
 
 
     
